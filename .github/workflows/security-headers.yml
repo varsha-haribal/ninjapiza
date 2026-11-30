@@ -1,0 +1,21 @@
+name: Scan Security Headers
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  shcheck-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install shcheck
+        run: pip install shcheck
+
+      - name: Run security header check
+        run: shcheck.py https://your-website.com
